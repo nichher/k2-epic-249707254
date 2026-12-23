@@ -1,0 +1,476 @@
+\documentclass[preprint]{aastex631}
+\makeatletter\renewcommand\normalsize{\@setfontsize\normalsize\@xipt{14}\abovedisplayskip 9pt plus 2pt minus 4pt\belowdisplayskip\abovedisplayskip}\makeatother\normalsize
+\newcommand{\gaia}{\textit{Gaia}}
+\newcommand{\ktwo}{\textit{K2}}
+\newcommand{\epic}{EPIC~249707254}
+\newcommand{\rearth}{R_\oplus}
+\shorttitle{A 15.5-day transit candidate in K2 Campaign 15}
+\shortauthors{Hernandez}
+\usepackage{etoolbox}\makeatletter\patchcmd{\frontmatter@title@above}{\noindent{\sc Draft version \today}\\[2pt]
+{\footnotesize Typeset using \LaTeX\ {\bf preprint} style in AASTeX631}}{\noindent Open report, version 1.0.0, 2026 December 22}{}{\typeout{PATCHFAIL}}\makeatother
+\newcommand{\fImg}{0.92}
+\newcommand{\fNolum}{0.57}
+\newcommand{\fHead}{0.022}
+\newcommand{\fLim}{0.06}
+\newcommand{\fUL}{0.24}
+\newcommand{\fTwinnolum}{1.34}
+\newcommand{\fStockis}{0.90}
+\newcommand{\stockN}{four}
+\newcommand{\fStock}{0.97}
+\newcommand{\fStockrange}{0.85--1.09}
+\newcommand{\fImgA}{0.92}
+\newcommand{\fTicstock}{1.52}
+\newcommand{\fTicimg}{1.55}
+\newcommand{\fTicfull}{0.008--0.027}
+\begin{document}
+\title{A 15.5-day transit candidate in K2 Campaign 15 (EPIC 249707254): low chance of a stellar false positive, unresolved chance of an instrumental one}
+\author[0009-0006-0642-0016]{Nicholas Hernandez}
+\affiliation{Independent Researcher; ORCID 0009-0006-0642-0016; nicholascraighernandez@gmail.com}
+\collaboration{99}{\textbf{Open report, not peer reviewed. The calculations and text were made with AI (Claude, Anthropic) at the direction of the author; no independent person has checked them. Corrections welcome.}}
+
+\begin{abstract}
+\epic\ (\textit{G} = 13.9, 370 pc) is a K dwarf observed in \ktwo\ Campaign 15. Its light curve shows six dips with a period of 15.502 d. If they are transits of the K dwarf, the planet has a radius of $2.66\pm0.14\,\rearth$. The signal is not new: \citet{dattilo2019} labeled it a planet candidate, and an ExoFOP note of 2019 March probably refers to it. I ask two separate questions.
+
+\textit{Could another star cause it?} In the adopted case the astrophysical false positive probability (FPP) is 0.02\%, conditional on an assumed companion population and on the priors of \texttt{TRICERATOPS}. It rests on a luminosity test calibrated on 283 resolved binaries with mass ratio $q>0.6$. Only 54--91 of them lie near the mass ratios that matter most, and at most one of those looks like the target. Counting errors alone allow 0.06\% to 0.24\%, depending on the control sample. That is not a 95\% confidence limit on the whole FPP, and some joint changes of the assumptions exceed it. Without the luminosity test the FPP is \fNolum\%, and above 1\% for less favorable populations.
+
+\textit{Could the telescope or the processing cause it?} The target passes nine of ten vetting tests and fails one on the shape of the dips, as do 5\% of injected planets of similar strength. In 23,266 Campaign 15 light curves, 22 other hits pass the same nine tests, and none do in the inverted curves. The chance of an instrumental false alarm is then 3.1\% (95\% range 0.11--17\%) if all 22 are fair comparisons, 17\% (0.59--85\%) if only the three shallow ones are, and higher in both cases if the failed test is counted. With so few comparison signals the method could not have shown a chance below 1\%.
+
+\epic\ therefore remains a planet candidate. A new transit observation would settle the second question; the next chances run from 2027 March 17 to June 18.\footnote{Open report, not peer reviewed. The calculations and text were made with AI (Claude, Anthropic) at the direction of the author; no independent person has checked them. Corrections welcome.}
+\end{abstract}
+\keywords{Exoplanets (498) --- Transit photometry (1709) --- Astrometry (80) --- Binary stars (154)}
+
+\section{Introduction} \label{sec:intro}
+The \ktwo\ mission \citep{howell2014} observed fields along the ecliptic for about 80 days each. Many of its transit signals have never been validated, because the period is long for one campaign or the follow-up is thin. A signal can be validated statistically when the total probability of all false positive scenarios is small. The usual threshold is 1\% \citep{morton2016}. For \texttt{TRICERATOPS}, \citet{giacalone2021} require ${\rm FPP}<0.015$ and a nearby false positive probability ${\rm NFPP}<10^{-3}$.
+
+Such claims have failed before. Three validated \ktwo\ planets proved to be low-mass stars \citep{shporer2017}, and three others were background eclipsing binaries inside the photometric aperture \citep{cabrera2017}. I therefore report the FPP after each constraint, test the decisive constraint on real binaries, and give an upper bound for nearby stars that rests on the measured position of the signal. As a check of robustness I ask whether the FPP stays below 1\% and the NFPP below $10^{-3}$ in the adopted case and in every single variation. This is not a preregistered test: earlier versions had already given low values. Passing it is not a validation, because it says nothing about instrumental causes. Those are treated separately in Section~\ref{sec:alarm}.
+
+\subsection{Previous work on this signal} \label{sec:previous}
+The earliest public mention I found is an ExoFOP observing note of 2019 March 3 by user ``damboiu'', which marks the star as a possible planetary candidate and names a new candidate ``.01''. The copy of the note that I have gives no period, so it is my inference that it is the same signal. \citet{dattilo2019} list the same signal in their training set (their Table~3 data file, $P=15.4969$ d, label ``C''). That label means it passed their visual triage and vetting as a planet candidate. Their automatic fit is poorer than mine (impact parameter 0.92, duration 4.2 h), so it supports the detection but not my parameters. \citet{lehmann2024} compared the \citeauthor{dattilo2019} candidates with eclipsing binaries across \ktwo\ and did not list this one among the 43 false positives they found.
+
+On 2026 December 22 I downloaded the arXiv source of 28 papers on \ktwo\ planets and candidates and searched all text and table files for the EPIC number. Appendix~\ref{sec:lit} lists them. The number occurs in two: \citet{dattilo2019} and \citet{lehmann2024}, whose input table repeats the entry of the former. I also searched the \ktwo\ table of the NASA Exoplanet Archive, VizieR by position ($4''$), and the ExoFOP page of the star. The Archive has no entry. This is a search of selected papers, not of all literature. Two uniform searches include Campaign 15 but do not list the star. \citet{zink2021} searched it in principle, with incomplete recovery. \citet{castro2020} selected only stars below 4100 K, so its absence there is expected. It is also absent from the validations of \citet{christiansen2022}. The catalog of \citet{kruse2019} covers only Campaigns 0--8. I have not surveyed earlier uses of \gaia\ astrometry or of excess brightness to exclude companions, and claim no priority for either.
+
+\section{Data and transit fit} \label{sec:data}
+\ktwo\ observed \epic\ from 2017 August to November at 29.4 min cadence. I used the K2SFF light curve \citep{vanderburg2014}, checked it against EVEREST \citep{luger2018}, and removed slow trends with \texttt{wotan} \citep{hippke2019} while masking the transits. I fitted a \texttt{batman} model \citep{kreidberg2015} with \texttt{emcee} \citep{fm2013}, assuming a circular orbit and a prior on the stellar density. A second fit with a separate transit model, detrending and sampler gives the same period, time and duration within $1\sigma$. Its radius is 2.58 (K2SFF) and 2.56 $\rearth$ (EVEREST), $0.7\sigma$ below the adopted value; the difference comes from the detrending.
+
+\textit{The star.} GALAH DR4 \citep{buder2025} gives $T_{\rm eff}=5223$ K, $\log g=4.61$ and [Fe/H] $=-0.23$. I adopt $T_{\rm eff}=5210\pm60$ K, $R_\star=0.76\pm0.03\,R_\odot$ and $M_\star=0.84\pm0.06\,M_\odot$. Three routes that do not involve the FPP are broadly consistent with them, but they share the temperature and parallax and assume a single star. The \gaia\ DR3 luminosity-based radius is $0.759\pm0.017\,R_\odot$. The \citet{torres2010} relations, applied to the spectroscopic values, give $0.83\pm0.06\,M_\odot$ and $0.77\pm0.05\,R_\odot$. The $K_s$ magnitude, parallax and temperature give 0.73--0.74 $R_\odot$ and, on a solar-metallicity sequence, 0.79 $M_\odot$. The TESS Input Catalog, which \texttt{TRICERATOPS} uses by default, lists $0.90\,M_\odot$ and $0.73\,R_\odot$. That mass ignores the low metallicity. The catalog star gives a higher FPP before the luminosity test, so I show both in Table~\ref{tab:fpp}; the full calculation gives \fTicfull\% with it. The distance is 370 pc.
+
+Table~\ref{tab:par} gives the results and Figure~\ref{fig:lc} shows the transits.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.93\textwidth]{fig1.pdf}
+\caption{K2SFF photometry of \epic. (a) The six transits, offset vertically by 2.2 ppt and numbered in time order. (b) The same data folded on the period. The model is the best fit to all transits. \label{fig:lc}}
+\end{figure}
+
+\begin{deluxetable}{lc}
+\tablecaption{Adopted parameters \label{tab:par}}
+\tablehead{\colhead{Parameter} & \colhead{Value}}
+\startdata
+\gaia\ DR4 source & 6254948962674243200 \\
+Parallax, zero-point corrected (mas) & $2.704\pm0.013$ \\
+Distance (pc) & $369.8\pm1.8$ \\
+Period (d) & $15.50222\pm0.00085$ \\
+Mid-transit (BJD) & $2458025.4771\pm0.0016$ \\
+$R_p/R_\star$ & $0.0321\pm0.0010$ \\
+Impact parameter & $0.33^{+0.14}_{-0.19}$ \\
+Duration $T_{14}$ (h) & $3.54\pm0.11$ \\
+Planet radius ($\rearth$) & $2.66\pm0.14$ \\
+Equilibrium temperature (K) & 600--650 \\
+Insolation (Earth = 1) & $\sim29$ \\
+\enddata
+\tablecomments{$R_p/R_\star$ averages the K2SFF ($0.0324$) and EVEREST ($0.0318$) fits. Its error is that of one fit, since both use the same photons. The radius error adds the 4\% error of $R_\star$ in quadrature. It assumes that the transited star is the K dwarf and that no other star dilutes the light.}
+\end{deluxetable}
+
+\section{Reliability of the signal} \label{sec:signal}
+All six transits are present in both light curves. In K2SFF their depths are 900--1300 ppm, against a scatter of 66 ppm in 3.5 h bins. The box-search score is 20.1. The highest score in 120 light curves with the days shuffled is 9.5. In EVEREST the score is 22.6, but one outlier event lifts the shuffled scores as high as 24.9, so that test is not informative there. A second, independent reduction from the raw pixels recovers all six events.
+
+In the second fit the six depths are consistent with one value ($p=0.08$ in K2SFF, 0.28 in EVEREST). Odd and even transits agree within $1.0\sigma$ in K2SFF and $1.9\sigma$ in EVEREST. No eclipse is seen at phase 0.5 ($3\sigma$ limit $\approx100$ ppm). Because an eccentric orbit can move an eclipse, I also searched all other phases in three reductions, with boxes of 0.5, 1 and 2 transit durations. The strongest dip is 106 ppm at phase 0.77 in K2SFF, at a signal-to-noise ratio (S/N) of 4.3. It is not the strongest dip in either of the other reductions, and I regard it as noise. Injected eclipses of 300 ppm were always recovered; at 200 ppm the recovery is 40--90\%, depending on the reduction.
+
+A fit with free stellar density gives $1.5^{+0.7}_{-0.9}\,\rho_\odot$; the star has $1.9\pm0.3\,\rho_\odot$. The median is low because density and impact parameter are correlated; with a prior on the density the fit returns $1.9\,\rho_\odot$. This uses the same transit shape as the FPP below and is not separate evidence. The spacecraft roll position differs from transit to transit, and three of the six transits contain one thruster firing each, close to the average rate.
+
+\subsection{Instrumental false alarms} \label{sec:alarm}
+The FPP below assumes that the dips are real events on the sky. To estimate how often such a signal is not, I ran one search and one set of tests on the K2SFF curves of all 23,266 Campaign 15 targets with usable data. Each curve was searched the right way up, upside down, and twice with its 2-day blocks in random order. Inverted curves contain no transits and scrambled ones no periodic transits, so hits there are false alarms. The search asks for at least six consistent dips with a period of 10--20 d and S/N above 20. The method, tests, thresholds and reading of the result were fixed before the run. Thresholds were adjusted beforehand on injected transits only. The tests were not blind to the target, though: I knew its S/N, depths and duration from a smaller search when I chose them. The slow trend is removed before a curve is inverted or scrambled, and the roll angles, the EVEREST curve and the neighbors get the same treatment as the curve under test.
+
+A hit is then tested automatically: (1) S/N $\geq12$ in a transit fit with red noise; (2) a trapezoid fits better than a smooth cosine dip; (3) every dip is above $3\sigma$; (4) the depths are equal; (5) odd and even dips agree; (6) the duration is 1--8 h; (7) the dips do not follow the roll angle or the thruster firings; (8) none of the 20 nearest targets shows the same dips; (9) EVEREST shows them too. A tenth test asks for no regular dips of the opposite sign. Of the injected transits that the search recovered and that could be tested, 89\% pass tests 1--9 (215 of 242).
+
+\textit{The target fails one test.} It is found with S/N 27.0 and passes nine of the ten tests, but not test 2: with this simple filter a smooth dip fits better than a trapezoid, by $\Delta\chi^2=8.9$. The best trapezoid has no flat bottom and lasts 5.1 h, against 3.5 h in the full transit fit. A V shape is what a grazing eclipse would give, although the full fit finds no grazing solution. Real planets can fail test 2 as well. Of 156 injected planets in three campaigns with S/N of 20--35, 8 fail the same test (5\%, 95\% interval 2--10\%), 6 of them by at least as much. This was counted afterwards. It is a mark against the target all the same. The plan said that in such a case the rate is quoted for the tests that the target does pass. I do so, and then ask what the failed test changes.
+
+\textit{Result.} Before testing, there are 136 upright hits, 39 inverted and 29 scrambled (from two scrambled versions of each curve), so an untested hit is often false. After testing, 22 upright hits remain besides the target, and no inverted or scrambled one. The false-alarm rate is thus below $1.3\times10^{-4}$ per star (95\%). The question is what share of the surviving hits is false. I assume Poisson counts and flat priors on the rates of real and false hits. The answer depends on which hits are a fair comparison (Table~\ref{tab:inst}), and no single number describes it.
+
+\begin{deluxetable}{lcc}[t]
+\tablecaption{Chance that the signal is an instrumental false alarm \label{tab:inst}}
+\tablehead{\colhead{Assumption} & \colhead{Median (\%)} & \colhead{95\% range (\%)}}
+\startdata
+All 22 upright hits are fair comparisons & 3.1 & 0.11--17 \\
+Same, Jeffreys prior & 1.1 & 0.002--12 \\
+Same, scrambled instead of inverted curves & 1.5 & 0.06--8.7 \\
+Same, one untested inverted hit counted as passing & 7.4 & 1.0--27 \\
+Same, failed test counted against the target & 13--24 & \nodata \\
+Only the 3 hits shallower than 2500 ppm & 17 & 0.59--85 \\
+Same, failed test counted against the target & 50--67 & \nodata \\
+\enddata
+\tablecomments{Campaign 15 only. With no false alarm in the sample, every median depends on the prior.}
+\end{deluxetable}
+
+\textit{Which hits are comparable?} Of the 22 upright hits, 19 are deeper than 4500 ppm, and most of these must be eclipsing binaries. They are real, but they are not like this signal. Only three are shallower than 2500 ppm. With those alone the chance is 17\%, with a range that says little either way.
+
+\textit{What does the failed test change?} The numbers so far leave it out. If false alarms fail test 2 more often than planets do, the failure counts against the target. Of the 37 inverted hits that could be tested, 19 fail it (51\%), and 12 (32\%) by at least as much as the target, against 5\% and 4\% of the injected planets. These hits fail other tests too, so their rate is only a guide. Multiplying the odds by the ratio of the two rates raises the 3.1\% to 21--24\%, or to 13\% if a quarter of false alarms fail. The 17\% from the shallow hits becomes 50--67\%. This was calculated after the result was known.
+
+\textit{Other limits.} Inversion misses faults that only ever darken a star, and scrambling misses faults that repeat regularly. A fault of both kinds would escape both. Two of the 39 inverted hits, 6 of the 29 scrambled and 9 of the 136 upright ones could not be tested, mostly for lack of data, and are counted neither way. If one of the two inverted hits had passed, the 3.1\% would be 7.4\%.
+
+\textit{Other campaigns.} I also searched Campaigns 14 and 6, for 79,059 stars in all. Again no inverted or scrambled hit passes, against 14 further upright ones. But the campaigns are not alike: 9.5 upright hits per 10,000 stars survive in Campaign 15 and 2.5 in the other two, a difference with a chance probability of $1.4\times10^{-4}$. I therefore do not use the pooled value (1.9\%, 0.07--10\%). One twelfth of the Campaign 6 list (2358 stars) is missing because the archive downloads stalled. It was every twelfth star in order of EPIC number, and matches the rest in brightness and position. It does not enter the Campaign 15 numbers.
+
+By the rule set in advance, an instrumental false alarm is not shown to be below 1\%. No outcome of this search could have shown it: with no inverted hit at all, 370 surviving upright hits would be needed. This is a limit of the method, not evidence against the target. Some facts are not in the numbers. The dips appear in three reductions, each one is significant alone, and there is no preferred roll angle. Every inverted hit in Campaign 15 fails at least three of the nine tests, so none comes close. An instrumental cause is not excluded, and I cannot give one reliable number for it.
+
+\subsection{Position of the signal} \label{sec:pos}
+I fitted the transit depth in each pixel and located the source with an image model of the star (Figure~\ref{fig:pos}). The signal lies $0\farcs20$ (columns) and $0\farcs37$ (rows) from the star. From noise added to simulated signals on this star alone, the offset looks significant ($p=0.002$). To see whether \ktwo\ data normally behave like this, I injected the same signal into the pixels of 41 isolated stars of similar brightness on the same module, at the same transit times and at five other phases. The recovered positions scatter by $0\farcs21$ on each axis, and 7\% of the injections lie as far out as the real signal. At the same transit times, 2 of 39 do. The offset is thus marginal, about $2\sigma$. (Two of the 41 stars have no usable measurement at the transit times.) The second reduction, with a cruder centroid, gives $0\farcs3\pm0\farcs6$ and $-0\farcs7\pm2\farcs4$.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.88\textwidth]{fig5.pdf}
+\caption{(a) Transit depth in each pixel, as a fraction of the total light of the star. The outline is the K2SFF aperture, the white plus is the star, and the cross is the nearest \gaia\ source. (b) Offset of the signal from the star, compared with the same signal injected into 41 control stars. One injection falls outside the plot. \label{fig:pos}}
+\end{figure}
+
+\subsection{Nearby stars} \label{sec:nearby}
+The nearest \gaia\ DR4 source is $12\farcs1$ away and has \textit{G} = 19.94, a flux ratio of 0.0038. If all its light were in the aperture, a 30\% eclipse on it would match the transit depth, so faintness alone does not exclude it. Three other facts do. First, only 0.6\% of its light falls in the 8-pixel K2SFF aperture, and even a total eclipse would be 50 times too shallow there. Second, a source at its position fits the pixel data worse than the target by $\Delta\chi^2>240$. Third, a deep eclipse has the wrong shape: with all its light in the aperture, eclipsing binaries on this star have less than $10^{-7}$ of the evidence of the planet model, both in my calculation and in \texttt{TRICERATOPS}.
+
+Three background binaries that were once called planets lay as far as $15''$ from their targets \citep{cabrera2017}. I therefore included every \gaia\ and Pan-STARRS \citep{chambers2016} source within $40''$. None contributes. Stars too faint or too close to be cataloged need a separate term. I summed their eclipsing-binary and planet evidence over magnitude and position, weighted by the measured position and its error from the control stars. The star counts are those of \gaia\ within $10'$, extrapolated below \textit{G} = 20. Table~\ref{tab:nfpp} shows the sum. I assumed that speckle imaging excludes stars above its limits at $0\farcs1$--$1\farcs2$, that \gaia\ excludes stars up to 4 mag fainter than the target beyond $1\farcs2$, and that \gaia\ and Pan-STARRS exclude stars with \textit{G} $<20.75$ beyond $4''$. Counts of faint neighbors around 118 stars of similar brightness in the field are consistent with these limits, but too small to prove them.
+
+The total is of order $10^{-6}$. Nearly all of it comes from stars of \textit{G} = 13--18 within $0\farcs1$, where imaging has no limit. That is why doubling the position error changes it by only 5\%: such a star is on top of the target for either error. Fainter stars need deep eclipses, which have the wrong shape, and by \textit{G} $=20$ they add nothing. Without any position information the total is $2\times10^{-5}$, or $1\times10^{-4}$ if the catalogs are also ignored beyond $4''$. Like \texttt{TRICERATOPS}, this gives planets and eclipsing binaries equal prior rates. I quote NFPP $\leq10^{-4}$: the worst case for the catalogs, ten times below the $10^{-3}$ limit of \citet{giacalone2021}. The best estimate, $1.1\times10^{-6}$, stays below it with the evidence raised tenfold and the counts threefold. Ignoring catalogs and imaging but keeping the position gives $1.2\times10^{-4}$. Only if position, catalogs and imaging are all ignored does the total pass the limit ($6\times10^{-3}$). Stars bound to the target are not in this sum; they are the companion scenarios of Section~\ref{sec:fpp}.
+
+Light can also reach the aperture from distant stars through ghosts, crosstalk or charge transfer. I folded the K2SFF light curves of all 1665 Campaign 15 targets on the same detector module at 15.5022 d, half that period and twice it (Figure~\ref{fig:fold}). Four other targets have a dip at the transit phase with S/N above 10. All four are variable stars, and none shows consistent dips at the six transit times. I also checked the mirror position for ghosts and the three crosstalk positions. No target within $6'$ of them shows the signal. This test covers observed targets only. An untargeted star could escape it, but its stray light would have to be concentrated like a star image at the target: a flat light pattern is excluded by $\Delta\chi^2>240$.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.62\textwidth]{fig4.pdf}
+\caption{S/N of a dip at the candidate's ephemeris for all 1665 Campaign 15 targets on detector module 13. The S/N is calibrated on 60 other phases of each light curve. \label{fig:fold}}
+\end{figure}
+
+\section{Constraints on a companion star} \label{sec:companion}
+\textit{Imaging.} Speckle images from DSSI \citep{horch2009} on Gemini South, taken on 2018 March 31 and posted on ExoFOP by M.~Everett, show no companion. The limits are $\Delta m=4.3$ (692 nm) and 3.6 (880 nm) at $0\farcs1$. I assume no limit closer in.
+
+\textit{Astrometry.} \gaia\ DR4 \citep{brown2026} provides the individual measurements. The file holds 87 field-of-view transits, of which 68 pass the quality flags. They span 5.0 yr (2015.0--2020.0) and fit a single star with $\chi^2=68.6$ for 63 degrees of freedom and an rms of 0.045 mas. Adding acceleration and jerk improves $\chi^2$ by only 4.8 for four parameters. DR4 lists no binary solution, and the renormalised unit weight error (RUWE) is 0.93. I simulated companions with the mass ratios and periods assumed by \texttt{TRICERATOPS}, which follow \citet{moe2017} for periods above 2500 d. I moved the photocenter of each pair on its orbit at the real scan times and angles, refitted position, proper motion and parallax together, and excluded the pair if $\chi^2$ rose by more than 25. The refit matters, because part of any orbit is absorbed by those five parameters. The cut is a $5\sigma$ rule. If a companion is really there, noise alone would exclude it with a probability of at most $3\times10^{-7}$ for Gaussian errors; with the real residuals of the target in random order this happened in none of 400,000 trials (for a cut of 9, in 0.1\%). Imaging was applied to the same simulated orbit, at its projected separation on the speckle date. This matters because the two tests are correlated: at $q=0.6$, 39\% of pairs survive imaging and 71\% survive astrometry, but only 10\% survive both. Figure~\ref{fig:excl} shows the result. \gaia\ excludes nearly all companions of $q=0.6$--0.8 with periods below $10^4$ d and few above $10^5$ d. Near-twins remain because their photocenter barely moves. The surviving region is therefore a band at 20--100 mas, plus close twins. The 21 epoch velocities add almost nothing.
+
+As a control, I ran the epoch data of 22 tight pairs found by aperture masking \citep{kraus2016}. The test flagged 14 of them, including seven of the nine for which I predicted a signal. It passed 15 of 16 imaged single stars (false flags 6\%, 95\% interval 0.2--30\%). Among 55 other GALAH stars of similar brightness, chosen without regard to RUWE, 12 show acceleration above the cut (22\%, 12--35\%). Some of these are real binaries; of the 46 with RUWE below 1.2, 3 do (1--18\%). These pairs are wider or younger than the companions that matter here, so they test the method, not its completeness. The completeness in Figure~\ref{fig:excl} comes from simulations.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.86\textwidth]{fig3.pdf}
+\caption{(a) Fraction of simulated companions excluded by imaging and \gaia. The pale band between the two survives and carries the FPP. White cells at the lower right are faint companions that imaging does not reach. (b) Fraction excluded by \gaia\ alone against period, with 95\% bands from the number of simulated orbits. \label{fig:excl}}
+\end{figure}
+
+\textit{Luminosity.} A companion can host the signal only if it is bright enough. Figure~\ref{fig:rad} shows why. The transit depth is fixed, so a fainter host needs a deeper transit and a larger planet, here calculated from the light ratio in the \textit{Kepler} band: 3.8 $\rearth$ for a twin, 7.5 $\rearth$ at $q=0.6$ and more than 10 $\rearth$ below $q=0.4$. Such planets are rare in the prior, their transits are longer in ingress than observed, and a small star has the wrong density for the duration. As a result 99\% of the evidence of that scenario lies above a mass ratio $q\approx0.59$. On the \citet{pecaut2013} sequence such a star adds 0.20--0.75 mag in $K_s$. I compared $M_{K_s}$ of \epic\ with GALAH dwarfs of the same temperature and metallicity, using 2MASS photometry \citep{skrutskie2006}. I used DR4 parallaxes with the DR4 zero-point correction, extinction $A_{K_s}=0.31\,E(B-V)$ from the GALAH table, and GALAH $T_{\rm eff}$ and [Fe/H]. \epic\ is 0.085 mag \emph{fainter} than the single-star sequence, whose scatter is 0.08 mag (Figure~\ref{fig:lum}).
+
+A bright companion can still escape the test through a bad parallax or temperature, so the ratio must come from real binaries. The weight of a companion needs the joint probability of the residual $r$ and of survival, $p(r,{\rm survive}\,|\,q)=S(q)\,p(r\,|\,{\rm survive},q)$. The control binaries must therefore be ones that would themselves survive. Of 1872 resolved pairs with $q>0.4$, 547 have no DR4 parallax, and neither do nearly all of the 286 binaries with a DR4 orbit. Those systems disturb the \gaia\ solution, unlike \epic, and the orbits were detected by DR4. I leave them out.
+
+\textit{Matched control sample.} I use resolved \gaia\ pairs closer than $2''$ with a DR4 parallax and a DR4 RUWE below 1.2, the same limit as for the single stars. The RUWE cut reduces the 1325 pairs with a DR4 parallax to 756. The 283 with $q>0.6$ carry the result (Table~\ref{tab:ctl}), and among them those near $q=0.9$--1. Pairs whose two parallaxes disagree are kept, since dropping them would select on the outcome. RUWE is a stand-in for the epoch test that I apply to \epic. I downloaded the epoch data for a random 222 of the 283 pairs with $q>0.6$, a number set by the time available. Of these, 78 pass the same test as \epic\ (35\%, 95\% interval 29--42\%). Using only those that pass gives an FPP of 0.006\% and 0.079\% in the two codes, with a limit of 0.22\%. The second value and the limit are larger because the sample is smaller: it has no look-alike above $q=0.85$, but only 12--20 pairs there.
+
+\textit{The ratio.} For a pair with mass ratio $q$, let $r_1$ be the residual the primary would have alone. The companion adds light, so the pair has $r=r_1-\Delta K_s(q)$, where positive $r$ means fainter than the sequence. For each control pair I compute $\delta=r+\Delta K_s(q)$, which recovers $r_1$. A companion of mass ratio $q$ gives the residual $r$ of \epic\ if $\delta=r+\Delta K_s(q)$, so
+\begin{equation}
+\Lambda(q)=\frac{p(r\,|\,q,{\rm survive})}{p(r\,|\,{\rm single})}=\frac{p_\delta\left[r+\Delta K_s(q)\right]}{p_1(r)}.
+\end{equation}
+For $r=0.085$ and a twin, the pair would need $\delta=0.84$ mag, ten times the scatter of single stars. $\Lambda$ at high $q$ thus measures only how often a clean-looking binary is badly wrong in brightness. I checked the sign with artificial pairs made from single stars. In code 1 both densities use a Gaussian kernel of 0.05 mag. Pairs are weighted in $q$ by a Gaussian of width 0.15, divided by the sum of the weights, and one extra count spread over 1.5 mag keeps the ratio above zero. For \gaia\ pairs $q$ comes from the \textit{G} magnitude difference on the \citet{pecaut2013} sequence, which does not depend on the parallax or temperature.
+
+Few matched pairs look like \epic: one of 91 near $q=0.9$, and none of 54 near $q=0.97$. With none of 54, a true share of 5\% is still possible. Averaged over the evidence that survives imaging and astrometry, $\Lambda$ is 0.04 for a planet on the companion, where high $q$ dominates, and 0.48 for a planet on the primary (code 2). The upper limit on $\Lambda$ matters more than its value (Figure~\ref{fig:lum}). Pairs closer than $1''$ are most like an unresolved companion, because their light is blended in the spectrum too. None of the 72 with $q>0.6$ looks like \epic, but so small a sample sets only a weak limit.
+
+\textit{Does the companion bias the parallax?} The same \gaia\ data give the survival and the parallax. In the simulations the parallax is refitted with each orbit present. For the orbits that survive it changes $M_{K_s}$ by at most 0.02 mag (0.05 mag if periods of 100--2500 d are included). A surviving companion cannot hide its light in this way. As a check without any control binary, I gave each surviving orbit its own parallax shift and the measured scatter of the single stars. That joint calculation gives an FPP of at most 0.001\%, with the cut at 25 or with each orbit weighted by $\exp(-\Delta\chi^2/2)$. It assumes that a companion does not disturb the GALAH temperature and metallicity, so I use it only as a check.
+
+GALAH DR4 fits its labels with the help of \gaia\ parallaxes and 2MASS magnitudes, so extra light could be partly absorbed into the labels. The control pairs went through the same pipeline, but above $1''$ part of the companion light misses the fiber, so this effect is only partly included. A close, unresolved twin could hide its light better than these pairs do. Testing that needs simulated blended spectra run through the GALAH pipeline, which I have not done. As a check that uses no spectroscopic temperature, I built the sequence from the \gaia\ color instead. Its scatter is larger (0.20 mag), and the FPP rises to 0.10\%. I carry this through as a variation, as well as shifts of $\pm0.04$ mag in the residual. Two reddening estimates for the star differ by 0.024 mag in $A_{K_s}$; the rest allows for the metallicity scale. A shift to the faint side \emph{raises} $\Lambda$, because single stars become rare there faster than disturbed binaries do.
+
+DR4 orbits whose companion gives little or no measured light escape much more often ($\Lambda=0.06$--0.25). Many of these companions are probably white dwarfs, which could not host this signal, but I cannot show that for each one. If a tenth of all companions behaved like them, the FPP would be 0.029\%; if all did, 0.092\%.
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.86\textwidth]{fig2.pdf}
+\caption{(a) Residual from the single-star $M_{K_s}$ sequence at the star's own temperature and metallicity, for single stars and matched pairs. (b) Luminosity ratio $\Lambda(q)$. The band is the 95\% interval from the number of matched pairs that look like \epic; it is wide because that number is zero or one above $q=0.8$. The dashed line is the one-sided 95\% limit from the counts, separately at each $q$. \label{fig:lum}}
+\end{figure}
+
+\begin{figure}[t]
+\centering\includegraphics[width=0.62\textwidth]{fig6.pdf}
+\caption{Line: planet radius needed to give the observed depth if the planet orbits the companion. Bars: share of the evidence of that scenario in steps of 0.02 in $q$, before the companion constraints. \label{fig:rad}}
+\end{figure}
+
+\begin{deluxetable}{ll}[t]
+\tabletypesize{\small}
+\tablecaption{Selection of the control stars \label{tab:ctl}}
+\tablehead{\colhead{Step} & \colhead{Cut}}
+\startdata
+GALAH DR4 & $T_{\rm eff}$ 4850--5600 K, [Fe/H] $-0.6$ to $+0.3$, \\
+ & $\log g>3.8$, DR3 parallax $>2$ mas \\
+2MASS & $K_s$ error $<0.04$ mag \\
+Single stars & RUWE $<1.2$, \texttt{flag\_sp} = 0, S/N $>30$, \\
+ & $E(B-V)<0.5$, within 100 K and 0.12 dex \\
+ & of the target (2265 stars) \\
+Pairs & \gaia\ DR3 neighbor within $2''$; \\
+ & the brightest one is used \\
+Dwarfs & $\log g>4.2$, within 0.35 dex of the \\
+ & single-star line \\
+Astrometry & DR4 parallax, RUWE $<1.2$ \\
+Extinction & $A_{K_s}=0.31\,E(B-V)$, GALAH value \\
+Metallicity & sequence is quadratic in [Fe/H] \\
+\enddata
+\tablecomments{No binary with a DR4 orbit is in the matched sample.}
+\end{deluxetable}
+
+\section{False positive probability} \label{sec:fpp}
+\subsection{Method}
+\texttt{TRICERATOPS} \citep{giacalone2021} computes the evidence $Z_s$ of each scenario $s$ as the mean transit likelihood $\mathcal{L}$ over draws from the priors, times a companion weight $w$:
+\begin{equation}
+Z_s=\langle \mathcal{L}_s\,w_s\rangle,\qquad {\rm FPP}=1-\frac{Z_{\rm TP}+Z_{\rm PTP}+Z_{\rm DTP}}{\sum_s Z_s}.
+\end{equation}
+The four planet scenarios are:
+\begin{itemize}
+\item TP: the target is a single star and the planet orbits it.
+\item PTP: the target has an unseen bound companion, and the planet orbits the \emph{primary}, the brighter star. This is the K dwarf in the catalogs. The companion only dilutes the light, so the planet is slightly larger than stated.
+\item STP: the same pair, but the planet orbits the \emph{companion}. It is still a planet, but it orbits a different star and is 1.4 to 3 times larger. The claim of a 2.7 $\rearth$ planet around the K dwarf would be false, so it counts as a false positive.
+\item DTP: an unrelated star lies behind the target, and the planet orbits the target. It counts as a planet and is negligible here.
+\end{itemize}
+In the original code $w$ for a bound companion is the companion rate out to the separation where imaging would have seen it, so imaging is already inside. I \emph{replaced} that weight; I did not multiply it. For PTP and STP alike,
+\begin{equation}
+w(q)=F\,S(q)\,\Lambda(q),
+\end{equation}
+where $F=0.29$ is the rate of companions with periods of $10^{3.4}$--$10^{8}$ d \citep{moe2017}, as coded in \texttt{TRICERATOPS}, and $S(q)$ is the fraction of simulated orbits that survive imaging, astrometry and velocities together. TP has $w=1$. The scenarios with background stars or with an eclipsing binary on a companion keep the original weight; without counting DTP, they add less than $10^{-6}$ (Table~\ref{tab:scen}). Companions with periods below about 100 d are not included, because a planet on a 15.5 d orbit around either star would not be stable.
+
+I checked the code for double counting of the speckle data and found none. With the original weight, my importance-sampled evidences give \fStockis\% for imaging alone. Unmodified \texttt{TRICERATOPS}, run with \stockN\ different seeds, gives \fStock\% (range \fStockrange\%). My orbit simulation with imaging only gives \fImgA\%. For the catalog star, eight unmodified runs give 1.64\% (1.28--2.10\%) and importance sampling gives \fTicstock\%. Simple sampling has only about 120 effective draws in the STP scenario per run of $10^6$; importance sampling raises this to about 3000 in total, and the seed-to-seed error of each main value is 2--3\%.
+
+\textit{From evidence to FPP.} In code 2, relative to $Z_{\rm TP}=1$, the companion constraints give $Z_{\rm PTP}=0.096$ and $Z_{\rm STP}=6.3\times10^{-3}$ before the luminosity test, and 0.046 and $2.3\times10^{-4}$ after it. With $Z_{\rm DTP}=9\times10^{-4}$ the FPP is $2.3\times10^{-4}/1.047=0.022\%$. In code 1 the final values are 0.028 and $4.2\times10^{-5}$, or 0.004\%.
+
+The two codes are not independent evidence. The second uses the same light curve, astrometry, control stars and much the same priors, so agreement tests the arithmetic and the modeling choices only. Its folding, transit model, stellar sequence, period law for companions, orbit simulation and astrometric fit are separate. Its luminosity ratio is simpler: it counts binaries within 0.1 mag and 0.15 in $q$, and adds one to each count.
+
+\subsection{Results}
+Table~\ref{tab:fpp} lists the results. Each column is one code throughout; the values quoted in the abstract are the higher of the two at each stage, not the track of one code. Before the luminosity test the codes agree within 6\% for the adopted star (0.92\% and 0.87\%; 0.558\% and 0.568\%). For the catalog star code 1 is 37\% higher with imaging only. I traced this to the folding of the light curve. The evidence of a planet on a companion, relative to a planet on the target, is 0.153 in code 1 and 0.107 in code 2. When code 2 is given the folded light curve of code 1 it returns 0.141, within 8\%. The rest is of the size expected from the different stellar relations. With the luminosity test the catalog star gives 0.008\% and 0.027\%.
+
+After the luminosity test the codes give 0.004\% and \fHead\% with the RUWE-matched pairs. I always use the higher code. The answer then depends on how strictly the control pairs are chosen:
+\begin{itemize}
+\item RUWE below 1.2 (283 pairs with $q>0.6$): \fHead\%, count-only limit \fLim\%.
+\item Also passing the epoch test (78 pairs): 0.079\%, limit 0.22\%.
+\item Closer than $1''$ (72 pairs): 0.087\%, limit \fUL\%.
+\end{itemize}
+The stricter samples give larger values because they are smaller, not because their pairs look more like \epic: code 2 adds one count to each window, and that count weighs more in a small sample. With 0.1 instead of one added count the three values are 0.005\%, 0.010\% and 0.009\%. The data thus cannot tell a real effect of the stricter selection from this added count. I quote \fHead\% as the adopted value and \fLim\% to \fUL\% as the range of the count-only limits.
+
+These limits are not 95\% confidence limits on the FPP. They cover only the number of look-alikes, separately at each $q$, for the adopted population. They leave out the errors of the companion rate and mass ratios, the survival fractions, the single-star sequence, the stellar parameters and the priors of \texttt{TRICERATOPS}. Some joint changes in Table~\ref{tab:fpp} give more than \fUL\%.
+
+\textit{Statistical uncertainty.} The limit replaces $\Lambda(q)$ at every $q$ by its 95\% Clopper--Pearson upper limit. For the RUWE-matched pairs the central 95\% interval from the counts is 0.0005--0.05\%. Resampling the pairs and single stars gives 0.002--0.009\% (code 1) and 0.016--0.030\% (code 2), but this is too narrow, since resampling cannot create a look-alike where there is none. One pair at $q=0.91$ matters most: without it code 1 falls to 0.002\% and code 2 to 0.019\%.
+
+\textit{Modeling choices} are a separate matter. Kernel, $q$ width, and size and span of the added count give 0.003--0.010\% (code 1) and 0.005--0.039\% (code 2). The added count matters most.
+
+\setlength{\tabcolsep}{3pt}
+\startlongtable
+\begin{deluxetable}{lccc}
+\tabletypesize{\footnotesize}
+\tablecaption{Astrophysical false positive probability \label{tab:fpp}}
+\tablehead{\colhead{Case} & \multicolumn{3}{c}{FPP (\%)} \\ \colhead{} & \colhead{Code 1} & \colhead{Code 2} & \colhead{Count-only limit}}
+\startdata
+\multicolumn{4}{l}{\textit{Before the luminosity test}} \\
+Imaging only & 0.92 & 0.87 & \nodata \\
+Imaging only, catalog star & 1.55 & 1.13 & \nodata \\
+Imaging, astrometry & 0.56 & 0.57 & \nodata \\
+Same, catalog star & 0.84 & 0.70 & \nodata \\
+\hline
+\multicolumn{4}{l}{\textit{Adopted case}} \\
+\textbf{All constraints} & \textbf{0.004} & \textbf{0.022} & \textbf{0.060} \\
+\hline
+\multicolumn{4}{l}{\textit{Other control samples}} \\
+Pairs closer than $1\arcsec$ & 0.006 & 0.087 & 0.24 \\
+RUWE $<1.4$ & 0.003 & 0.012 & 0.032 \\
+Any RUWE & 0.004 & 0.007 & 0.018 \\
+Pairs passing the epoch test & 0.006 & 0.079 & 0.22 \\
+All pairs and orbits\tablenotemark{b} & 0.006 & 0.012 & 0.021 \\
+Orbit binaries only & 0.016 & 0.041 & 0.094 \\
+Color sequence & 0.019 & 0.099 & \nodata \\
+\hline
+\multicolumn{4}{l}{\textit{Estimator}} \\
+Residual $-0.04$ mag & 0.005 & 0.021 & \nodata \\
+Residual $+0.04$ mag & 0.005 & 0.030 & \nodata \\
+Narrow window\tablenotemark{a} & 0.004 & 0.032 & \nodata \\
+Wide window\tablenotemark{a} & 0.007 & 0.023 & \nodata \\
+Width in $q$ 0.08 & 0.008 & 0.034 & \nodata \\
+Width in $q$ 0.25 & 0.003 & 0.010 & \nodata \\
+Added count 0.1 & 0.003 & 0.005 & \nodata \\
+Added count 2 & 0.005 & 0.039 & \nodata \\
+\hline
+\multicolumn{4}{l}{\textit{Light curve and star}} \\
+Catalog star & 0.008 & 0.027 & 0.083 \\
+EVEREST light curve & 0.004 & 0.023 & 0.063 \\
+Own pixel reduction & \nodata & 0.020 & 0.054 \\
+Light-curve errors $\times1.5$ & 0.004 & \nodata & 0.058 \\
+$M_\star-0.06$ & 0.003 & 0.025 & 0.070 \\
+$M_\star+0.06$ & 0.006 & 0.020 & 0.058 \\
+$R_\star-0.03$ & 0.005 & 0.025 & 0.070 \\
+$R_\star+0.03$ & 0.004 & 0.021 & 0.058 \\
+\hline
+\multicolumn{4}{l}{\textit{Astrometry}} \\
+$\Delta\chi^2$ cut 9 & 0.003 & 0.019 & 0.052 \\
+$\Delta\chi^2$ cut 16 & 0.004 & 0.020 & 0.056 \\
+$\Delta\chi^2$ cut 36 & 0.005 & 0.023 & 0.062 \\
+No cut, $\exp(-\Delta\chi^2/2)$ & 0.003 & 0.016 & 0.046 \\
+\gaia\ errors $\times2$ & 0.005 & 0.026 & 0.070 \\
+Other photocenter model & 0.004 & \nodata & 0.059 \\
+\hline
+\multicolumn{4}{l}{\textit{Companion population}} \\
+Companion rate $\times0.5$ & 0.002 & 0.011 & 0.031 \\
+Companion rate $\times2$ & 0.008 & 0.042 & 0.11 \\
+Flat in $q$ & 0.006 & 0.023 & 0.062 \\
+Slope in $q$ $+0.5$ & 0.005 & 0.027 & 0.073 \\
+Slope in $q$ $-0.5$ & 0.003 & 0.018 & 0.049 \\
+No excess of twins & 0.004 & 0.013 & 0.035 \\
+Three times more near-twins & 0.006 & 0.052 & 0.15 \\
+Log-normal periods & 0.004 & 0.021 & 0.057 \\
+More short periods & 0.005 & 0.025 & 0.070 \\
+Periods of 100--2500 d added & 0.005 & 0.027 & 0.075 \\
+Circular orbits & 0.004 & 0.022 & 0.062 \\
+Thermal eccentricities & 0.004 & 0.021 & 0.058 \\
+30\% dark companions & 0.018 & 0.043 & \nodata \\
+\hline
+\multicolumn{4}{l}{\textit{One constraint dropped}} \\
+Imaging & 0.018 & 0.078 & 0.21 \\
+Astrometry & 0.009 & 0.034 & 0.090 \\
+Luminosity test & 0.56 & 0.57 & \nodata \\
+\hline
+\multicolumn{4}{l}{\textit{Several changes at once}} \\
+Errors $\times2$, twins $\times3$ & 0.008 & 0.059 & 0.17 \\
+Rate $\times2$, flat $q$, 15\% twins & 0.014 & 0.094 & 0.26 \\
+Dark, errors $\times2$, twins $\times3$ & 0.13 & 0.25 & \nodata \\
+No luminosity test, twins $\times3$ & 1.21 & 1.34 & \nodata \\
+Same, catalog star & 1.66 & 1.61 & \nodata \\
+No luminosity test, rate $\times2$ & 1.05 & 1.04 & \nodata \\
+\enddata
+\tablecomments{Code 1 is \texttt{TRICERATOPS} with the weights of Equation~(3). Each row changes one thing in the adopted case unless stated. The last column replaces $\Lambda(q)$ at each $q$ by the 95\% upper limit from the counts of the matched sample, or of the sample named in the row. It is not a 95\% limit on the FPP. Near-twins have $q>0.95$. The adopted star has $0.84\,M_\odot$, $0.76\,R_\odot$; the catalog star has $0.90\,M_\odot$, $0.73\,R_\odot$. The NFPP is a separate number (Section~\ref{sec:nearby}).}
+\tablenotetext{a}{0.03 and 0.10 mag kernel in code 1; $\pm0.06$ and $\pm0.20$ mag count window in code 2.}
+\tablenotetext{b}{1941 systems, with the DR3 parallax where DR4 has none.}
+\end{deluxetable}
+\setlength{\tabcolsep}{6pt}
+
+
+Compared with a default run (catalog star, imaging only, 1.6\%), two steps lower the FPP and should be kept apart. Using the adopted star instead of the catalog star lowers the imaging-only value from \fTicimg\% to \fImgA\%. The new constraints do the rest. 
+
+Every single variation stays below 1\% after imaging and astrometry are included. The largest value comes from removing the luminosity test, \fNolum\%. All others are at or below 0.10\%, and at or below 0.24\% when the count-only limit is used. The FPP scales almost linearly with the companion rate: twice the rate gives 0.042\% ($<0.11\%$). The result is thus not sensitive to reasonable changes of the population as long as the luminosity test holds. With the test, three times more twins give 0.052\% ($<0.15\%$).
+
+\textit{Cases above 1\%.} Without the luminosity test there is little margin, and two joint changes pass 1\%: three times more near-twins give \fTwinnolum\%, and twice the companion rate gives 1.05\%. Every case above 1\% after imaging and astrometry lacks the luminosity test. Adding further changes raises it more: 1.66\% for the catalog star with more twins, 2.3\% for twice the rate with flat $q$ and 15\% twins. The claim that the FPP is below 1\% in all cases considered thus rests on the luminosity test.
+
+These numbers are scores rather than true probabilities. \texttt{TRICERATOPS} leaves out the overall rates of planets and binaries. \citet{giacalone2021} calibrated their limits (FPP $<1.5\%$, NFPP $<10^{-3}$) on 2-minute \textit{TESS} data and found no region in which 30-minute \textit{TESS} data could validate a planet. The \ktwo\ data have that cadence. So \epic\ lies below the limits, but the limits have not been shown to apply to it.
+
+\subsection{Why the two questions are not combined} \label{sec:comb}
+The FPP takes the dips as real; Section~\ref{sec:alarm} asks whether they are. I give no combined probability. The FPP is a score conditional on an assumed population. The instrumental chance runs from about 3\% to more than 50\% with the choice of comparison and with the failed test. A sum would hide that. In every version of Table~\ref{tab:inst} the instrumental term is far larger than the astrophysical one.
+
+\section{Discussion} \label{sec:disc}
+If the candidate is a planet, it is an ordinary warm sub-Neptune. Its interest is mainly methodological. \gaia\ DR4 epoch astrometry and a calibrated luminosity test can replace deeper imaging for a star at 370 pc, where the companions that matter lie inside $0\farcs1$.
+
+\textit{Limitations.} The FPP is conditional on the assumed companion population, on the planet and binary priors of \texttt{TRICERATOPS}, and on the luminosity calibration. That calibration assumes a main-sequence companion. At high mass ratio it rests on zero or one look-alike among 54--91 pairs, and all of those pairs are wider than the companions in question. RUWE is an imperfect stand-in for the epoch test: only 35\% of the pairs checked pass that test too. No threshold has been calibrated at this cadence. The two codes share their data and controls. The signal is seen in one campaign only. It fails one of ten vetting tests, on the shape of the dips, and its position is off by about $2\sigma$. The test for instrumental false alarms could not have shown a chance below 1\%, because few real signals of this depth and period exist to compare with. One speckle or adaptive-optics image showing no star within 1.5 mag at $0\farcs02$--$0\farcs1$ would remove most of the dependence on the luminosity test.
+
+\begin{deluxetable}{lcl}[t]
+\tablecaption{Next observable transits \label{tab:next}}
+\tablehead{\colhead{Mid-transit (UT)} & \colhead{$1\sigma$ (h)} & \colhead{Dark sites, altitude $>30^\circ$}}
+\startdata
+2027 Mar 17 23:14 & 4.5 & South Africa \\
+2027 Apr 02 11:15 & 4.6 & Hawaii \\
+2027 Apr 17 23:17 & 4.6 & South Africa \\
+2027 May 03 11:20 & 4.6 & Hawaii, Australia \\
+2027 May 18 23:23 & 4.6 & South Africa, Canaries \\
+2027 Jun 03 11:26 & 4.7 & Hawaii, Australia \\
+2027 Jun 18 23:30 & 4.7 & Chile, South Africa, Canaries \\
+\enddata
+\tablecomments{Times are for an observer at the center of the Earth. They are 4--8 min earlier than the barycentric times, a small correction next to the error, which combines those of the period and the mid-transit time.}
+\end{deluxetable}
+
+The mass is unknown. For 5--10 $M_\oplus$, typical of this radius \citep{chen2017}, the velocity semi-amplitude is 1.4--2.9 m~s$^{-1}$ for a circular orbit seen edge-on and $0.84\,M_\odot$; the error of the stellar mass changes this by 5\%. At $V=14.2$ that is out of reach of a modest program. TESS observed the star in Sector 91 (2025 April--May). One predicted transit fell in the gap between the two orbits. The next fell in the last hours of the second orbit, where scattered light is strong and every point during the transit is flagged as bad. Neither is usable, and a single transit there would have S/N $\approx1$ in any case.
+
+The period error now amounts to about 4.5 h per transit. Table~\ref{tab:next} lists the next night-time opportunities. A recovery needs coverage of roughly $\pm9$ h ($2\sigma$), so several sites, for a 0.11\% dip. \textbf{Observers are invited to try.} A null result over the full window would be as useful as a detection. Both can be reported in the repository of this paper.
+
+
+
+\section{Conclusion} \label{sec:conc}
+\epic\ shows a transit signal that fits a 2.7 $\rearth$ planet in a 15.5 d orbit. Two questions decide what it is.
+
+Another star is an unlikely cause. The astrophysical FPP is 0.02\% in the adopted case, given the assumed companion population and priors. Counting errors in the control sample alone allow 0.06\% to 0.24\%; this is not a 95\% confidence limit on the whole FPP, and some joint changes of the assumptions exceed it. The value depends on the luminosity test: without it the FPP is \fNolum\%, and it reaches \fTwinnolum\% with three times more near-twins or 1.05\% with twice the companion rate. The NFPP is at most $10^{-4}$ in the worst case for the catalogs, ten times below the usual limit.
+
+An instrumental cause is less well constrained. The target passes nine of ten vetting tests and fails the one on dip shape. The chance is 3.1\% (0.11--17\%) with all surviving hits as comparison, 17\% (0.59--85\%) with only the shallow ones, and higher in both cases if the failed test is counted. The method could not have shown less than 1\% with so few comparison signals. The thresholds in use were also not calibrated at this cadence.
+
+The object therefore remains a planet candidate. A second detection of the transit would settle the instrumental question; the next chances are in 2027 March to June (Table~\ref{tab:next}), each uncertain by about 4.5 h. A deeper image at $0\farcs02$--$0\farcs1$ would remove most of the dependence on the luminosity test.
+
+\begin{acknowledgments}
+I thank the ExoFOP user ``damboiu'', whose note of 2019 March 3 is the first public mention of a candidate on this star that I found; that it refers to this signal is my inference. I thank the team of M.~Everett for the speckle images, which they made public on ExoFOP and which this work depends on. \citet{dattilo2019} labeled the signal a planet candidate in their training set, before this work. None of these people was contacted, and none of them has seen or endorsed this report.
+
+\textbf{Use of AI.} The analysis code, the calculations, the literature search and this text were produced by AI models (Claude, Anthropic) at the direction of the author. A second AI assistant wrote three critical referee reports, and a further review supplied by the author was answered. The three reports and all replies are in the repository of this paper. No independent person has checked the calculations, code or references. The author takes responsibility for the report and welcomes corrections.
+
+\textbf{Data and code.} The code, the small data tables, the analysis plans and a script that recomputes the main numbers are published with this report.
+
+This work uses data from \ktwo\ (NASA), \gaia\ (ESA/DPAC), GALAH, 2MASS, Pan-STARRS, ExoFOP, the NASA Exoplanet Archive and VizieR. The K2SFF and EVEREST light curves come from the MAST archive.
+\end{acknowledgments}
+\facilities{Kepler (K2), Gaia, Gemini:South (DSSI), AAT (GALAH), TESS}
+\software{\texttt{TRICERATOPS} 1.1.0 \citep{giacalone2021}, \texttt{batman} 2.5.3 \citep{kreidberg2015}, \texttt{emcee} 3.1.6 \citep{fm2013}, \texttt{wotan} 2.1.2 \citep{hippke2019}, \texttt{K2fov} \citep{mullally2016}, \texttt{astropy} 8.0.3 \citep{astropy2022}, \texttt{numpy} 2.4.6 \citep{harris2020}, \texttt{scipy} 1.18.1 \citep{virtanen2020}, \texttt{matplotlib} 3.11.2 \citep{hunter2007}}
+
+\appendix
+\section{Evidence by scenario and sampling checks} \label{sec:app}
+Table~\ref{tab:scen} gives the evidence of each scenario in code 1, relative to a planet on a single star. The sampling draws the inclination, planet radius and companion mass ratio from a mixture of the prior and a narrower range where the fit is good, and corrects each draw by its exact weight. There are 13 runs of $3\times10^5$ draws per scenario. No single draw carries more than 1\% of any sum. After all constraints, 6\% of the remaining companion weight lies below $q=0.6$, 12\% at 0.6--0.8, 55\% at 0.8--0.95 and 28\% above 0.95. Unmodified \texttt{TRICERATOPS} gives $0.97\pm0.12\%$ (mean and scatter of four runs) for the adopted star.
+
+\begin{deluxetable}{lccc}[h]
+\tabletypesize{\small}
+\tablecaption{Evidence relative to TP (code 1) \label{tab:scen}}
+\tablehead{\colhead{Scenario and constraints} & \colhead{$Z/Z_{\rm TP}$} & \colhead{Effective draws} & \colhead{Largest draw (\%)}}
+\startdata
+TP & 1.0000 & 21400 & 0.01 \\
+PTP, imaging & 0.1416 & 16000 & 0.02 \\
+PTP, imaging and astrometry & 0.0662 & 11300 & 0.04 \\
+PTP, all three & 0.0281 & 6000 & 0.06 \\
+STP, imaging & 0.0106 & 3500 & 0.11 \\
+STP, imaging and astrometry & 0.0060 & 3000 & 0.12 \\
+STP, all three & $4.2\times10^{-5}$ & 2000 & 0.80 \\
+DTP & $9\times10^{-4}$ & \nodata & \nodata \\
+Planet on a background star & $7\times10^{-7}$ & \nodata & \nodata \\
+Background eclipsing binary & $4\times10^{-8}$ & \nodata & \nodata \\
+Eclipsing binary, bound companion & $4\times10^{-9}$ & \nodata & \nodata \\
+Eclipsing binary, target & $2\times10^{-11}$ & \nodata & \nodata \\
+\enddata
+\tablecomments{TP, PTP, STP and DTP are defined in Section~\ref{sec:fpp}. The last five rows are from unmodified \texttt{TRICERATOPS} runs with its own weights and the catalog star; each eclipsing-binary row is the largest of its variants (once or twice the period).}
+\end{deluxetable}
+
+\begin{deluxetable}{lcccc}[h]
+\tabletypesize{\small}
+\tablecaption{Uncataloged stars: contribution to the NFPP \label{tab:nfpp}}
+\tablehead{\colhead{\textit{G}} & \colhead{Stars arcsec$^{-2}$} & \colhead{Evidence} & \colhead{Sum} & \colhead{Sum, no position}}
+\startdata
+13--14 & $1\times10^{-5}$ & $6\times10^{-1}$ & $3\times10^{-7}$ & $2\times10^{-7}$ \\
+14--15 & $1\times10^{-5}$ & $5\times10^{-1}$ & $2\times10^{-7}$ & $2\times10^{-7}$ \\
+15--16 & $4\times10^{-5}$ & $1\times10^{-1}$ & $2\times10^{-7}$ & $2\times10^{-7}$ \\
+16--17 & $1\times10^{-4}$ & $6\times10^{-2}$ & $2\times10^{-7}$ & $2\times10^{-7}$ \\
+17--18 & $1\times10^{-4}$ & $3\times10^{-2}$ & $1\times10^{-7}$ & $1\times10^{-7}$ \\
+18--19 & $2\times10^{-4}$ & $1\times10^{-3}$ & $3\times10^{-8}$ & $2\times10^{-5}$ \\
+19--20 & $3\times10^{-4}$ & $2\times10^{-6}$ & $9\times10^{-9}$ & $1\times10^{-7}$ \\
+20--21 & $6\times10^{-4}$ & \nodata & $2\times10^{-12}$ & $2\times10^{-11}$ \\
+\enddata
+\tablecomments{Evidence is that of an eclipsing binary or planet on one star at the middle of the bin, with all its light in the aperture, relative to a planet on the target. It is the highest of four assumed types of star. Sums run to $8''$. Values below $10^{-12}$ are omitted. In the case without position information the sum at \textit{G} = 18--19 comes from $1\farcs2$--$4''$, where I assumed no Pan-STARRS limit.}
+\end{deluxetable}
+
+\section{Papers searched for this star} \label{sec:lit}
+These are the arXiv numbers of the 28 papers whose source files were searched for ``249707254'' on 2026 December 22: 1606.01264, 1607.05263, 1703.07416, 1802.05277, 1803.04091, 1806.03127, 1806.11504, 1810.04074, 1903.10507, 1904.00651, 1905.09038, 1905.11457, 1907.10806, 2001.11511, 2001.11515, 2006.16261, 2007.12744, 2108.05621, 2109.02675, 2109.03346, 2203.02087, 2210.10805, 2305.18516, 2311.18709, 2402.07903, 2502.04436, 2508.05734, 2601.19870. The number occurs in 1903.10507 \citep{dattilo2019} and 2402.07903 \citep{lehmann2024} only. Papers that give their tables only at a journal or archive are covered only if the source contains them.
+
+\begin{thebibliography}{}
+\bibitem[Astropy Collaboration et~al.(2022)]{astropy2022} Astropy Collaboration, Price-Whelan, A.~M., Lim, P.~L., et al. 2022, ApJ, 935, 167
+\bibitem[Buder et~al.(2025)]{buder2025} Buder, S., Kos, J., Wang, X.~E., et al. 2025, PASA, 42, e051
+\bibitem[Cabrera et~al.(2017)]{cabrera2017} Cabrera, J., Barros, S.~C.~C., Armstrong, D., et al. 2017, A\&A, 606, A75
+\bibitem[Castro Gonz{\'a}lez et~al.(2020)]{castro2020} Castro Gonz{\'a}lez, A., D{\'i}ez Alonso, E., Men{\'e}ndez Blanco, J., et al. 2020, MNRAS, 499, 5416
+\bibitem[Chambers et~al.(2016)]{chambers2016} Chambers, K.~C., Magnier, E.~A., Metcalfe, N., et al. 2016, arXiv:1612.05560
+\bibitem[Chen \& Kipping(2017)]{chen2017} Chen, J., \& Kipping, D. 2017, ApJ, 834, 17
+\bibitem[Christiansen et~al.(2022)]{christiansen2022} Christiansen, J.~L., Bhure, S., Zink, J.~K., et al. 2022, AJ, 163, 244
+\bibitem[Dattilo et~al.(2019)]{dattilo2019} Dattilo, A., Vanderburg, A., Shallue, C.~J., et al. 2019, AJ, 157, 169
+\bibitem[Foreman-Mackey et~al.(2013)]{fm2013} Foreman-Mackey, D., Hogg, D.~W., Lang, D., \& Goodman, J. 2013, PASP, 125, 306
+\bibitem[Gaia Collaboration et~al.(2026)]{brown2026} Gaia Collaboration, Brown, A.~G.~A., Vallenari, A., et al. 2026, A\&A, doi:10.1051/0004-6361/202663679
+\bibitem[Giacalone et~al.(2021)]{giacalone2021} Giacalone, S., Dressing, C.~D., Jensen, E.~L.~N., et al. 2021, AJ, 161, 24
+\bibitem[Harris et~al.(2020)]{harris2020} Harris, C.~R., Millman, K.~J., van der Walt, S.~J., et al. 2020, Nature, 585, 357
+\bibitem[Hippke et~al.(2019)]{hippke2019} Hippke, M., David, T.~J., Mulders, G.~D., \& Heller, R. 2019, AJ, 158, 143
+\bibitem[Horch et~al.(2009)]{horch2009} Horch, E.~P., Veillette, D.~R., Baena Gall{\'e}, R., et al. 2009, AJ, 137, 5057
+\bibitem[Howell et~al.(2014)]{howell2014} Howell, S.~B., Sobeck, C., Haas, M., et al. 2014, PASP, 126, 398
+\bibitem[Hunter(2007)]{hunter2007} Hunter, J.~D. 2007, CSE, 9, 90
+\bibitem[Kraus et~al.(2016)]{kraus2016} Kraus, A.~L., Ireland, M.~J., Huber, D., Mann, A.~W., \& Dupuy, T.~J. 2016, AJ, 152, 8
+\bibitem[Kreidberg(2015)]{kreidberg2015} Kreidberg, L. 2015, PASP, 127, 1161
+\bibitem[Kruse et~al.(2019)]{kruse2019} Kruse, E., Agol, E., Luger, R., \& Foreman-Mackey, D. 2019, ApJS, 244, 11
+\bibitem[Lehmann \& Vanderburg(2024)]{lehmann2024} Lehmann, D.~A., \& Vanderburg, A. 2024, Open J. Astrophys., 7, doi:10.33232/001c.117415
+\bibitem[Luger et~al.(2018)]{luger2018} Luger, R., Kruse, E., Foreman-Mackey, D., Agol, E., \& Saunders, N. 2018, AJ, 156, 99
+\bibitem[Moe \& Di Stefano(2017)]{moe2017} Moe, M., \& Di Stefano, R. 2017, ApJS, 230, 15
+\bibitem[Morton et~al.(2016)]{morton2016} Morton, T.~D., Bryson, S.~T., Coughlin, J.~L., et al. 2016, ApJ, 822, 86
+\bibitem[Mullally et~al.(2016)]{mullally2016} Mullally, F., Barclay, T., \& Barentsen, G. 2016, K2fov: Field of view software for NASA's K2 mission, Astrophysics Source Code Library, ascl:1601.009
+\bibitem[Pecaut \& Mamajek(2013)]{pecaut2013} Pecaut, M.~J., \& Mamajek, E.~E. 2013, ApJS, 208, 9
+\bibitem[Shporer et~al.(2017)]{shporer2017} Shporer, A., Zhou, G., Vanderburg, A., et al. 2017, ApJL, 847, L18
+\bibitem[Skrutskie et~al.(2006)]{skrutskie2006} Skrutskie, M.~F., Cutri, R.~M., Stiening, R., et al. 2006, AJ, 131, 1163
+\bibitem[Torres et~al.(2010)]{torres2010} Torres, G., Andersen, J., \& Gim{\'e}nez, A. 2010, A\&ARv, 18, 67
+\bibitem[Vanderburg \& Johnson(2014)]{vanderburg2014} Vanderburg, A., \& Johnson, J.~A. 2014, PASP, 126, 948
+\bibitem[Virtanen et~al.(2020)]{virtanen2020} Virtanen, P., Gommers, R., Oliphant, T.~E., et al. 2020, Nature Methods, 17, 261
+\bibitem[Zink et~al.(2021)]{zink2021} Zink, J.~K., Hardegree-Ullman, K.~K., Christiansen, J.~L., et al. 2021, AJ, 162, 259
+\end{thebibliography}
+\end{document}

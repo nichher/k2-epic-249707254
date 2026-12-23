@@ -1,0 +1,24 @@
+# Plan for the outside review of v4 (PRIVATE). 2026-12-22, written before any new FPP.
+Seen so far (sample sizes only, no residual counts and no FPP): of 1,655 control pairs only 1,163 have a DR4 parallax; 492 used DR3 instead; almost all 286 orbit binaries (271) also used DR3, so "all stars alike, DR4 parallaxes" in v4 is false. Pairs with q>0.6 and DR4 RUWE<1.2: 252; <1.4: 368. Known from r4: with DR3 RUWE<1.4 the FPP was 0.0013% / 0.0114%.
+FPP = STP/(TP+PTP+STP+DTP+rest) as before, both codes. r = target residual, positive = fainter. dK(q) = brightening.
+## 1 Matched likelihood. Needed: J(q) = p(r, survive | q) = S(q) p(r | survive, q).
+M1 (main): resolved pairs, q>0.4, sep<2", dwarf gravity cut, DR4 parallax present, DR4 RUWE<1.2 (same cut as the single stars; target 0.926). Orbit binaries and SB2 dropped: DR4 detected them, so they would not survive. The parallax-consistency cut is dropped too, because it selects on the outcome.
+M2: RUWE<1.4. M3: DR4 parallax present, any RUWE. M4: M1 with sep<1". M5: M3 plus passing our own epoch-astrometry test (five-parameter chi2 excess < 25 and acceleration+jerk < 25, with the target's jitter), from newly downloaded epoch data.
+Same two estimators as v4: code 1 (kernel, one added count over 1.5 mag), code 2 (count in +-0.1 mag, +1).
+Limit: code 2 with the 95% Clopper-Pearson upper limit in every q window.
+Forward check, using no binaries: for every simulated orbit that survives, p_single(r + dK(q) - mu), where mu = 5 log10(plx_obs/plx_true) is the shift from the orbit's effect on the fitted parallax (all five parameters refitted) and p_single is the single-star residual density (same kernel and added count). Joint version without a cut: weight exp(-dchi2/2) instead of the step at 25.
+Correlation: rank correlation of delta with RUWE and with parallax_error at fixed q bin; look-alike fraction by RUWE class.
+## What changes the headline
+- The matched M1 numbers replace the v4 ones whatever their direction. Headline = larger of the two codes with M1, quoted together with the M1 95% upper limit. If fewer than 30 M1 controls lie within 0.15 of q=0.9, only the upper limit is quoted.
+- If the forward check gives a larger FPP than the M1 upper limit, the forward number becomes the headline limit.
+- Any of these above 1% in a single variation: the validation rule fails and the paper says "likely planet candidate". (The word "validated" is dropped from the conclusion anyway, by instruction.)
+## 2 Uncertainty of Lambda: 2,000 bootstraps of binaries and singles together, for v4 and M1 samples, both codes; leave-one-out over all controls; kernel 0.03/0.05/0.10/0.15 mag; q width 0.08/0.15/0.25; added count 0.1/0.5/1/2; span 0.75/1.5/3 mag. Statistical interval and choice range reported separately.
+## 3 Cut: 4,9,16,25,36,49 and no-cut likelihood. Theory: for the true orbit, P(dchi2>c) <= P(z>sqrt c). Test on real noise: epoch data of field stars. Completeness against q and period with binomial bands. False alarm of the flagging version (acceleration+jerk>25) on single stars with Clopper-Pearson interval.
+## 4 Population: F x0.5, x1.5, x2; q slope steeper/shallower by 0.5 and flat, twins x0 and x3; log-normal period law (Raghavan), period density tilted by +-0.2 per dex, periods 100-2500 d added; dark companions as a fraction 0, 10%, 30%, 100% of the companions.
+## 5 Audit A-F from raw data. Sign test: a fake binary made from two single stars must give residual -dK relative to its primary.
+## Amendment 1 (2026-12-22, after the results for 1 and 2 were reported; before further epoch data)
+Epoch-astrometry match M5. The archive gives about 2 stars a minute, so a subset is fixed now. Order: first the 283 matched pairs (M1, q>0.6), shuffled with seed 2026 so that a partial set is a random sample; then a seed-2026 random draw of the other pairs with a DR4 parallax and q>0.55, mixed with the 120 unselected field stars, one field star after every four pairs of the first list as well (needed for point 3). Three connections, one star per request. STOP at 17:00 UTC whatever has arrived; the number obtained is reported and nothing is chosen by result. Of the 33 stars fetched before this amendment (sorted by position in the catalogue among RUWE<3, not by residual), all statistics are kept; their pass/fail was not compared with their residuals.
+Correction: those 33 were taken in order of increasing RUWE, so they are cleaner than average; results are given with and without them.
+M5 test as in the plan: chi2 excess (chi2 - (n-5), errors with the target's jitter) < 25 and acceleration+jerk < 25.
+Until then RUWE<1.2 is a stand-in for this test. Main table gets the closer-than-1" row. By instruction the headline is 0.022% with the 95% limit 0.06% beside it.
+Frozen rule re-check: every single variation of the matched adopted case, both codes; combinations reported apart.

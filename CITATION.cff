@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: If you use this report, its code or its tables, please cite it as below.
+type: software
+title: 'A 15.5-day transit candidate in K2 Campaign 15 (EPIC 249707254): low chance of a stellar false
+  positive, unresolved chance of an instrumental one'
+version: 1.0.0
+date-released: '2026-12-22'
+authors: &id001
+- family-names: Hernandez
+  given-names: Nicholas
+  orcid: https://orcid.org/0009-0006-0642-0016
+  email: nicholascraighernandez@gmail.com
+abstract: Open report, not peer reviewed. The star EPIC 249707254 shows six dips with a period of 15.502
+  days in K2 Campaign 15. The report asks whether another star or the instrument could cause them. The
+  first is unlikely (0.02% in the adopted case, conditional on the assumed companion population). The
+  second is not settled. The object remains a planet candidate. The calculations and text were made with
+  AI (Claude, Anthropic) at the direction of the author; no independent person has checked them.
+keywords:
+- exoplanets
+- K2 mission
+- transit photometry
+- Gaia DR4
+- false positive probability
+- EPIC 249707254
+license: MIT
+preferred-citation:
+  type: report
+  title: 'A 15.5-day transit candidate in K2 Campaign 15 (EPIC 249707254): low chance of a stellar false
+    positive, unresolved chance of an instrumental one'
+  authors: *id001
+  year: 2026
+  month: 12
+  version: 1.0.0
+  license: CC-BY-4.0
+  notes: Open report, not peer reviewed
+repository-code: "https://github.com/nichher/k2-epic-249707254"

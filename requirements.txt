@@ -1,0 +1,5 @@
+numpy>=1.24
+scipy>=1.10
+# only for code/get_lightcurves.py and code/next_transits.py
+astropy>=6.0
+requests

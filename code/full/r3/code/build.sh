@@ -1,0 +1,1 @@
+cd $EPIC_ROOT/r3; python3 -I code/path2.py > out/path2.log; python3 -I code/fpp3.py > out/fpp3.log; python3 -I code/numbers.py; python3 -I code/mktex.py; cd paper; for f in draft response; do latexmk -pdf -interaction=nonstopmode $f.tex > /dev/null 2>&1; grep -E "^!|undefined|Overfull|multiply" $f.log | head; pdfinfo $f.pdf | grep Pages; done
