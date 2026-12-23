@@ -7,7 +7,7 @@
 \shorttitle{A 15.5-day transit candidate in K2 Campaign 15}
 \shortauthors{Hernandez}
 \usepackage{etoolbox}\makeatletter\patchcmd{\frontmatter@title@above}{\noindent{\sc Draft version \today}\\[2pt]
-{\footnotesize Typeset using \LaTeX\ {\bf preprint} style in AASTeX631}}{\noindent Open report, version 1.0.0, 2026 December 22}{}{\typeout{PATCHFAIL}}\makeatother
+{\footnotesize Typeset using \LaTeX\ {\bf preprint} style in AASTeX631}}{\noindent Open report, version 1.0.1, 2026 December 22}{}{\typeout{PATCHFAIL}}\makeatother
 \newcommand{\fImg}{0.92}
 \newcommand{\fNolum}{0.57}
 \newcommand{\fHead}{0.022}
@@ -31,11 +31,11 @@
 \begin{abstract}
 \epic\ (\textit{G} = 13.9, 370 pc) is a K dwarf observed in \ktwo\ Campaign 15. Its light curve shows six dips with a period of 15.502 d. If they are transits of the K dwarf, the planet has a radius of $2.66\pm0.14\,\rearth$. The signal is not new: \citet{dattilo2019} labeled it a planet candidate, and an ExoFOP note of 2019 March probably refers to it. I ask two separate questions.
 
-\textit{Could another star cause it?} In the adopted case the astrophysical false positive probability (FPP) is 0.02\%, conditional on an assumed companion population and on the priors of \texttt{TRICERATOPS}. It rests on a luminosity test calibrated on 283 resolved binaries with mass ratio $q>0.6$. Only 54--91 of them lie near the mass ratios that matter most, and at most one of those looks like the target. Counting errors alone allow 0.06\% to 0.24\%, depending on the control sample. That is not a 95\% confidence limit on the whole FPP, and some joint changes of the assumptions exceed it. Without the luminosity test the FPP is \fNolum\%, and above 1\% for less favorable populations.
+\textit{Could another star cause it?} In the adopted case the astrophysical false positive probability (FPP) is 0.02\%. This is a score, conditional on an assumed companion population and on the priors of \texttt{TRICERATOPS}. It rests on a luminosity test calibrated on 283 resolved binaries with mass ratio $q>0.6$. Only 54--91 of them lie near the mass ratios that matter most, and at most one of those looks like the target. The match is imperfect: these pairs are wider than the companions in question, they stand for main-sequence companions only, and just 78 of the 222 checked pass the same epoch-astrometry test as the target. The small number of pairs alone allows up to 0.06\% with the adopted sample and up to 0.24\% with the smallest one (pairs closer than $1''$). These are not 95\% confidence limits on the whole FPP, and some joint changes of the assumptions give more than 0.24\%. Without the luminosity test the FPP is \fNolum\%, and above 1\% for less favorable populations.
 
-\textit{Could the telescope or the processing cause it?} The target passes nine of ten vetting tests and fails one on the shape of the dips, as do 5\% of injected planets of similar strength. In 23,266 Campaign 15 light curves, 22 other hits pass the same nine tests, and none do in the inverted curves. The chance of an instrumental false alarm is then 3.1\% (95\% range 0.11--17\%) if all 22 are fair comparisons, 17\% (0.59--85\%) if only the three shallow ones are, and higher in both cases if the failed test is counted. With so few comparison signals the method could not have shown a chance below 1\%.
+\textit{Could the telescope or the processing cause it?} The target passes nine of ten vetting tests. It fails the one on the shape of the dips: a smooth dip fits better than a trapezoid, by $\Delta\chi^2=8.9$. Of 156 injected planets of similar strength, 8 (5\%) fail this test too. In 23,266 Campaign 15 light curves, 22 other hits pass the same nine tests. No inverted hit does, but two could not be tested. With flat priors, the chance of an instrumental false alarm is then 3.1\% (95\% range 0.11--17\%) if all 22 are fair comparisons and 17\% (0.59--85\%) if only the three shallow ones are. Counting the failed test against the target raises these to 13--24\% and 50--67\%. All these values depend on the prior, because no false alarm passed. The method is blind to faults that both darken a star only and repeat regularly, and with so few comparison signals it could not have shown a chance below 1\%.
 
-\epic\ therefore remains a planet candidate. A new transit observation would settle the second question; the next chances run from 2027 March 17 to June 18.\footnote{Open report, not peer reviewed. The calculations and text were made with AI (Claude, Anthropic) at the direction of the author; no independent person has checked them. Corrections welcome.}
+\epic\ therefore remains a planet candidate. A new transit observation would settle the second question; the next chances run from 2027 March 17 to June 18, each uncertain by 4.5--4.7 h ($1\sigma$).\footnote{Open report, not peer reviewed. The calculations and text were made with AI (Claude, Anthropic) at the direction of the author; no independent person has checked them. Corrections welcome.}
 \end{abstract}
 \keywords{Exoplanets (498) --- Transit photometry (1709) --- Astrometry (80) --- Binary stars (154)}
 
@@ -68,6 +68,7 @@ Table~\ref{tab:par} gives the results and Figure~\ref{fig:lc} shows the transits
 \gaia\ DR4 source & 6254948962674243200 \\
 Parallax, zero-point corrected (mas) & $2.704\pm0.013$ \\
 Distance (pc) & $369.8\pm1.8$ \\
+Right ascension, declination (deg) & 233.7355, $-19.1350$ \\
 Period (d) & $15.50222\pm0.00085$ \\
 Mid-transit (BJD) & $2458025.4771\pm0.0016$ \\
 $R_p/R_\star$ & $0.0321\pm0.0010$ \\
@@ -207,6 +208,7 @@ Metallicity & sequence is quadratic in [Fe/H] \\
 \tablecomments{No binary with a DR4 orbit is in the matched sample.}
 \end{deluxetable}
 
+\clearpage
 \section{False positive probability} \label{sec:fpp}
 \subsection{Method}
 \texttt{TRICERATOPS} \citep{giacalone2021} computes the evidence $Z_s$ of each scenario $s$ as the mean transit likelihood $\mathcal{L}$ over draws from the priors, times a companion weight $w$:
@@ -232,6 +234,7 @@ I checked the code for double counting of the speckle data and found none. With 
 
 The two codes are not independent evidence. The second uses the same light curve, astrometry, control stars and much the same priors, so agreement tests the arithmetic and the modeling choices only. Its folding, transit model, stellar sequence, period law for companions, orbit simulation and astrometric fit are separate. Its luminosity ratio is simpler: it counts binaries within 0.1 mag and 0.15 in $q$, and adds one to each count.
 
+\clearpage
 \subsection{Results}
 Table~\ref{tab:fpp} lists the results. Each column is one code throughout; the values quoted in the abstract are the higher of the two at each stage, not the track of one code. Before the luminosity test the codes agree within 6\% for the adopted star (0.92\% and 0.87\%; 0.558\% and 0.568\%). For the catalog star code 1 is 37\% higher with imaging only. I traced this to the folding of the light curve. The evidence of a planet on a companion, relative to a planet on the target, is 0.153 in code 1 and 0.107 in code 2. When code 2 is given the folded light curve of code 1 it returns 0.141, within 8\%. The rest is of the size expected from the different stellar relations. With the luminosity test the catalog star gives 0.008\% and 0.027\%.
 
@@ -346,7 +349,7 @@ Every single variation stays below 1\% after imaging and astrometry are included
 These numbers are scores rather than true probabilities. \texttt{TRICERATOPS} leaves out the overall rates of planets and binaries. \citet{giacalone2021} calibrated their limits (FPP $<1.5\%$, NFPP $<10^{-3}$) on 2-minute \textit{TESS} data and found no region in which 30-minute \textit{TESS} data could validate a planet. The \ktwo\ data have that cadence. So \epic\ lies below the limits, but the limits have not been shown to apply to it.
 
 \subsection{Why the two questions are not combined} \label{sec:comb}
-The FPP takes the dips as real; Section~\ref{sec:alarm} asks whether they are. I give no combined probability. The FPP is a score conditional on an assumed population. The instrumental chance runs from about 3\% to more than 50\% with the choice of comparison and with the failed test. A sum would hide that. In every version of Table~\ref{tab:inst} the instrumental term is far larger than the astrophysical one.
+The FPP takes the dips as real; Section~\ref{sec:alarm} asks whether they are. I give no combined probability. The FPP is a score conditional on an assumed population. The median instrumental chance in Table~\ref{tab:inst} runs from 1.1\% to 67\% with the prior, the choice of comparison and the failed test, and the 95\% ranges given there reach from 0.002\% to 85\%. A sum would hide that. In every version of Table~\ref{tab:inst} the median instrumental term is far larger than the astrophysical one.
 
 \section{Discussion} \label{sec:disc}
 If the candidate is a planet, it is an ordinary warm sub-Neptune. Its interest is mainly methodological. \gaia\ DR4 epoch astrometry and a calibrated luminosity test can replace deeper imaging for a star at 370 pc, where the companions that matter lie inside $0\farcs1$.
@@ -377,14 +380,14 @@ The period error now amounts to about 4.5 h per transit. Table~\ref{tab:next} li
 \section{Conclusion} \label{sec:conc}
 \epic\ shows a transit signal that fits a 2.7 $\rearth$ planet in a 15.5 d orbit. Two questions decide what it is.
 
-Another star is an unlikely cause. The astrophysical FPP is 0.02\% in the adopted case, given the assumed companion population and priors. Counting errors in the control sample alone allow 0.06\% to 0.24\%; this is not a 95\% confidence limit on the whole FPP, and some joint changes of the assumptions exceed it. The value depends on the luminosity test: without it the FPP is \fNolum\%, and it reaches \fTwinnolum\% with three times more near-twins or 1.05\% with twice the companion rate. The NFPP is at most $10^{-4}$ in the worst case for the catalogs, ten times below the usual limit.
+Another star is an unlikely cause. The astrophysical FPP is 0.02\% in the adopted case, given the assumed companion population and priors. It is a score, not a true probability. It rests on 283 resolved control pairs, of which 54--91 lie near the mass ratios that matter most and at most one looks like the target. RUWE stands in for the epoch test, which only 78 of 222 checked pairs pass, and the companion is assumed to be a main-sequence star. A close, unresolved twin could hide its light better than these pairs do; I have not tested that. The small number of pairs alone allows up to 0.06\% with the adopted sample and up to 0.24\% with the smallest one. These are not 95\% confidence limits on the whole FPP, and some joint changes of the assumptions give more than 0.24\%. The value depends on the luminosity test: without it the FPP is \fNolum\%, and it reaches \fTwinnolum\% with three times more near-twins or 1.05\% with twice the companion rate. The NFPP is at most $10^{-4}$ in the worst case for the catalogs, ten times below the usual limit. The usual limits were not calibrated at this cadence.
 
-An instrumental cause is less well constrained. The target passes nine of ten vetting tests and fails the one on dip shape. The chance is 3.1\% (0.11--17\%) with all surviving hits as comparison, 17\% (0.59--85\%) with only the shallow ones, and higher in both cases if the failed test is counted. The method could not have shown less than 1\% with so few comparison signals. The thresholds in use were also not calibrated at this cadence.
+An instrumental cause is less well constrained. The target passes nine of ten vetting tests and fails the one on dip shape ($\Delta\chi^2=8.9$ in favor of a smooth dip). With flat priors the chance is 3.1\% (0.11--17\%) with all surviving hits as comparison and 17\% (0.59--85\%) with only the shallow ones. If the failed test is counted, these become 13--24\% and 50--67\%. The prior matters: the Jeffreys prior turns the 3.1\% into 1.1\% (0.002--12\%). The method is blind to faults that both darken a star only and repeat regularly, and it could not have shown less than 1\% with so few comparison signals. The measured position of the signal is off by about $2\sigma$; 7\% of the injected signals lie as far out.
 
-The object therefore remains a planet candidate. A second detection of the transit would settle the instrumental question; the next chances are in 2027 March to June (Table~\ref{tab:next}), each uncertain by about 4.5 h. A deeper image at $0\farcs02$--$0\farcs1$ would remove most of the dependence on the luminosity test.
+The object therefore remains a planet candidate. A second detection of the transit would settle the instrumental question; the next chances are in 2027 March to June (Table~\ref{tab:next}), each uncertain by 4.5--4.7 h ($1\sigma$). A deeper image at $0\farcs02$--$0\farcs1$ would remove most of the dependence on the luminosity test.
 
 \begin{acknowledgments}
-I thank the ExoFOP user ``damboiu'', whose note of 2019 March 3 is the first public mention of a candidate on this star that I found; that it refers to this signal is my inference. I thank the team of M.~Everett for the speckle images, which they made public on ExoFOP and which this work depends on. \citet{dattilo2019} labeled the signal a planet candidate in their training set, before this work. None of these people was contacted, and none of them has seen or endorsed this report.
+I thank the ExoFOP user ``damboiu'', whose note of 2019 March 3 is the first public mention of a candidate on this star that I found; that it refers to this signal is my inference. I thank M.~Everett, who posted the speckle images on ExoFOP, and the observers who took them; this work depends on these images. \citet{dattilo2019} labeled the signal a planet candidate in their training set, before this work. None of these people was contacted, and none of them has seen or endorsed this report.
 
 \textbf{Use of AI.} The analysis code, the calculations, the literature search and this text were produced by AI models (Claude, Anthropic) at the direction of the author. A second AI assistant wrote three critical referee reports, and a further review supplied by the author was answered. The three reports and all replies are in the repository of this paper. No independent person has checked the calculations, code or references. The author takes responsibility for the report and welcomes corrections.
 

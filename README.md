@@ -1,4 +1,4 @@
-# A possible planet around the star EPIC 249707254
+# EPIC 249707254: a planet candidate, not a confirmed planet
 
 **Open report, not peer reviewed.** The calculations and text were made with AI (Claude, Anthropic) at the direction of the author; no independent person has checked them. Corrections welcome.
 
@@ -14,15 +14,17 @@ It is a planet *candidate*, not a confirmed planet.
 |---|---|
 | What was seen? | Six dips of about 0.11%, every 15.502 days |
 | If it is a planet, how big is it? | 2.66 ± 0.14 times the radius of Earth |
-| Could another star cause the dips? | Unlikely: about 0.02%. This depends on assumptions. Counting errors alone allow up to 0.06 to 0.24%, and one key test matters a lot: without it the value is 0.57% or more |
-| Could the telescope or the data processing cause them? | Not settled: from about 3% to more than 50%, depending on which other signals count as a fair comparison |
+| Could another star cause the dips? | Unlikely, if the assumptions hold: about 0.02%. The small number of comparison stars alone allows up to 0.06% (adopted sample) or 0.24% (smallest sample). Some joint changes of the assumptions give more than that. One test matters most: without it the value is 0.57%, and above 1% for less favorable populations of stars |
+| Could the telescope or the data processing cause them? | Not settled. About 3% if all 22 other surviving signals are a fair comparison, 17% if only the three shallow ones are. If the test that the signal fails is counted too, 13 to 24% and 50 to 67%. The ranges around these values are very wide (0.11 to 85%) |
 | Is the signal new? | No. It was listed as a planet candidate in 2019 |
 
 ## Why it is only a candidate
 
 - **The dips were seen in one 80-day campaign only.** Nobody has seen them again yet.
-- **The signal fails one of ten tests.** A smooth dip fits slightly better than the usual shape of a transit. About 5% of simulated planets of similar strength fail this test too.
-- **There are few similar signals to compare with.** Among 23,266 stars, only three other surviving signals were as shallow. With so few, the method could not have shown a chance of a false alarm below 1%.
+- **The signal fails one of ten tests.** A smooth dip fits better than the usual shape of a transit (Δχ² = 8.9). About 5% of simulated planets of similar strength (8 of 156) fail this test too.
+- **There are few similar signals to compare with.** Among 23,266 stars, only three other surviving signals were as shallow. With so few, the method could not have shown a chance of a false alarm below 1%. It is also blind to some kinds of fault.
+- **The comparison stars are not a perfect match.** The value of 0.02% rests on 283 known double stars. They are wider than the hidden companions in question, and only 78 of the 222 checked pass the same *Gaia* test as this star.
+- **The position is slightly off.** The dips seem to come from a point about 2σ from the star. In a test, 7% of artificial signals were as far off.
 - **The mass is unknown.**
 
 ## How you can help: observe a transit
@@ -70,10 +72,15 @@ Please [open an issue](https://github.com/nichher/k2-epic-249707254/issues), or 
 
 - The ExoFOP user **damboiu** posted the first public note of a candidate on this star that I found (3 March 2019). That the note means this signal is my inference.
 - **Dattilo et al. (2019)** labeled the signal a planet candidate in their training set.
-- The team of **M. Everett** took the sharp (speckle) images and made them public on ExoFOP.
+- **M. Everett** posted the sharp (speckle) images on ExoFOP.
 - The data come from K2 (NASA), *Gaia* (ESA/DPAC), GALAH, 2MASS and Pan-STARRS. The light curves are K2SFF and EVEREST.
 
 None of these people was contacted, and none of them has seen or endorsed this report.
+
+## Changes
+
+- **1.0.1** (22 December 2026): clearer limits in the abstract, conclusion and this page. No result changed.
+- **1.0.0** (22 December 2026): first version.
 
 ## License and citation
 
