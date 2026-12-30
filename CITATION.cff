@@ -4,6 +4,7 @@ type: software
 title: 'A 15.5-day transit candidate in K2 Campaign 15 (EPIC 249707254): low chance of a stellar false
   positive, unresolved chance of an instrumental one'
 version: "1.1.0"
+doi: 10.5281/zenodo.25771084
 date-released: "2026-12-29"
 authors: &id001
 - family-names: Hernandez

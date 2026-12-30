@@ -1,5 +1,7 @@
 # EPIC 249707254: a planet candidate, not a confirmed planet
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25771084-blue)](https://doi.org/10.5281/zenodo.25771084)
+
 **Open report, not peer reviewed.** The calculations and text were made with AI (Claude, Anthropic) at the direction of the author; no independent person has checked them. Corrections welcome.
 
 In 2017 the *Kepler* space telescope (K2 mission, Campaign 15) watched a star about 1,200 light-years away. The star dimmed slightly six times, once every 15.5 days. A planet passing in front of it would do that. So would some other things. This report asks how likely the other things are.
